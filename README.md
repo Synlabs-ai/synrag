@@ -75,7 +75,7 @@ synrag settings were chosen on train/dev only. Full tables, methods and scripts:
 
 | | |
 |---|---|
-| **One line** | `curl -fsSL https://ai.synlabs.pro/install.sh` <code>&#124;</code> `sh` — binary to `~/.local/bin`, models to `~/.synrag/models`, SHA-256 verified ([script](install.sh)) |
+| **One line** | `curl -fsSL https://ai.synlabs.pro/install.sh` <code>&#124;</code> `sh` — the 3 MB binary to `~/.local/bin`, the models (~86 MB: Synapse; reranker 0.3 MB) to `~/.synrag/models`, SHA-256 verified ([script](install.sh)); `SYNRAG_NO_MODELS=1` for the binary only (BM25) |
 | **Manual** | [Releases](https://github.com/Synlabs-ai/synrag/releases/latest): `synrag-1.16.0-linux-x86_64`, `synapse-v2.synm`, `rerank-v1.synr`, Python wheel, `SHA256SUMS` |
 | **Docker** | `docker compose up` with [docker-compose.yml](docker-compose.yml) — image built from the release binary ([Dockerfile](docker/Dockerfile)) |
 | **Python + MCP** | `pip install https://ai.synlabs.pro/download/synrag-1.16.0-py3-none-any.whl` |
