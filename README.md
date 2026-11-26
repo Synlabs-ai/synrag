@@ -7,6 +7,7 @@ Hybrid retrieval · multilingual embeddings · document parsing · compact, cite
 
 [![Website](https://img.shields.io/badge/site-ai.synlabs.pro-5eead4?style=flat-square)](https://ai.synlabs.pro)
 [![Release](https://img.shields.io/github/v/release/Synlabs-ai/synrag?style=flat-square&color=a78bfa)](https://github.com/Synlabs-ai/synrag/releases)
+[![Install test](https://img.shields.io/github/actions/workflow/status/Synlabs-ai/synrag/smoke.yml?style=flat-square&label=install%20test)](https://github.com/Synlabs-ai/synrag/actions/workflows/smoke.yml)
 ![Platform](https://img.shields.io/badge/platform-linux%20x86--64-30363d?style=flat-square)
 ![GPU](https://img.shields.io/badge/GPU-not%20needed-30363d?style=flat-square)
 ![MCP](https://img.shields.io/badge/MCP-ready-30363d?style=flat-square)

@@ -1,0 +1,75 @@
+# End-to-end check of the published release: install from ai.synlabs.pro, index, search, context, export,
+# Python SDK and Docker Compose — on every change and every Monday (catches a broken download or release).
+name: smoke
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install (binary + models, checksums verified)
+        run: sh install.sh
+      - name: Index, search, context, export
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          M="$HOME/.synrag/models"
+          mkdir -p docs
+          printf '# Refunds\n\nCustomers can return any item within 30 days for a full refund.\n' > docs/refunds.md
+          printf '# Shipping\n\nOrders ship within two business days.\n' > docs/shipping.md
+          printf '# Security\n\nPasswords must be rotated every ninety days.\n' > docs/security.md
+          synrag license
+          synrag index docs -o kb.syn --student "$M/synapse.synm"
+          # no word in common with the answer: found by the Synapse model, not by keywords
+          synrag search kb.syn "can I get my money back" -k 1 --student "$M/synapse.synm" | tee search.txt
+          grep -q refunds.md search.txt
+          synrag context kb.syn "how long do I have to return an item" --budget 200 --student "$M/synapse.synm" | tee context.txt
+          grep -q "30 days" context.txt
+          synrag export kb.syn > docs.jsonl
+          test "$(wc -l < docs.jsonl)" -eq 3
+      - name: Python SDK and MCP server
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          python3 -m pip install --quiet ./python
+          python3 - <<'PY'
+          import json, os, subprocess
+          from synrag import Server
+          model = os.path.expanduser("~/.synrag/models/synapse.synm")
+          with Server("sdk.syn", build_from=["docs"], student=model) as rag:
+              hits = rag.search("refund window", k=1)
+              assert hits and hits[0].source.endswith("refunds.md"), hits
+              ctx = rag.context("how long do I have to return an item", budget=200)
+              assert "30 days" in ctx.text, ctx.text
+          p = subprocess.Popen(["synrag-mcp", "--index", "mcp.syn", "--build-from", "docs", "--student", model],
+                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+          p.stdin.write(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}) + "\n"); p.stdin.flush()
+          tools = [t["name"] for t in json.loads(p.stdout.readline())["result"]["tools"]]
+          assert "get_context" in tools, tools
+          p.stdin.close(); p.wait(30)
+          print("SDK and MCP ok:", tools)
+          PY
+
+  docker:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker compose up
+        run: |
+          docker compose up -d --build
+          for i in $(seq 30); do curl -sf localhost:7878/health && break; sleep 1; done
+          curl -sf -X POST localhost:7878/collections/kb
+          curl -sf -X POST localhost:7878/c/kb/add -d '{"docs":[{"source":"a.md","text":"The warehouse opens at 9am."}]}'
+          curl -sf 'localhost:7878/c/kb/search?q=warehouse+opening+hours&k=1' | tee out.json
+          grep -q '"source":"a.md"' out.json
+          docker compose down -v
