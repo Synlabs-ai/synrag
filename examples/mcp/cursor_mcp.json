@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "synrag": {
-      "command": "synrag-mcp",
-      "args": ["--url", "http://127.0.0.1:7878", "--collection", "kb"]
+      "command": "uvx",
+      "args": ["synrag-mcp", "--url", "http://127.0.0.1:7878", "--collection", "kb"]
     }
   }
 }

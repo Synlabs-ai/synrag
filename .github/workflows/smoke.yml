@@ -41,8 +41,8 @@ jobs:
       - name: Python SDK and MCP server
         run: |
           export PATH="$HOME/.local/bin:$PATH"
-          # the way users install it: the published wheel (works with the old system pip of Ubuntu 22.04)
-          python3 -m pip install --quiet https://ai.synlabs.pro/download/synrag-1.16.0-py3-none-any.whl
+          # the way users install it: from PyPI (synrag-mcp pulls in the synrag SDK)
+          python3 -m pip install --quiet synrag-mcp
           python3 - <<'PY'
           import json, os, subprocess
           from synrag import Server

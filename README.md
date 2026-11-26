@@ -10,7 +10,8 @@ Hybrid retrieval · multilingual embeddings · document parsing · compact, cite
 [![Install test](https://img.shields.io/github/actions/workflow/status/Synlabs-ai/synrag/smoke.yml?style=flat-square&label=install%20test)](https://github.com/Synlabs-ai/synrag/actions/workflows/smoke.yml)
 ![Platform](https://img.shields.io/badge/platform-linux%20x86--64-30363d?style=flat-square)
 ![GPU](https://img.shields.io/badge/GPU-not%20needed-30363d?style=flat-square)
-![MCP](https://img.shields.io/badge/MCP-ready-30363d?style=flat-square)
+[![PyPI](https://img.shields.io/pypi/v/synrag?style=flat-square&label=pypi&color=30363d)](https://pypi.org/project/synrag/)
+[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.Synlabs--ai%2Fsynrag-30363d?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=synrag)
 ![Telemetry](https://img.shields.io/badge/telemetry-none-30363d?style=flat-square)
 
 [Website](https://ai.synlabs.pro) · [Docs](https://ai.synlabs.pro/docs/) · [Benchmarks](BENCHMARKS.md) · [Pricing](https://ai.synlabs.pro/pricing/) · [Download](https://github.com/Synlabs-ai/synrag/releases/latest)
@@ -79,7 +80,8 @@ synrag settings were chosen on train/dev only. Full tables, methods and scripts:
 | **One line** | `curl -fsSL https://ai.synlabs.pro/install.sh` <code>&#124;</code> `sh` — the 3 MB binary to `~/.local/bin`, the models (~86 MB: Synapse; reranker 0.3 MB) to `~/.synrag/models`, SHA-256 verified ([script](install.sh)); `SYNRAG_NO_MODELS=1` for the binary only (BM25) |
 | **Manual** | [Releases](https://github.com/Synlabs-ai/synrag/releases/latest): `synrag-1.16.0-linux-x86_64`, `synapse-v2.synm`, `rerank-v1.synr`, Python wheel, `SHA256SUMS` |
 | **Docker** | `docker compose up` with [docker-compose.yml](docker-compose.yml) — image built from the release binary ([Dockerfile](docker/Dockerfile)) |
-| **Python + MCP** | `pip install https://ai.synlabs.pro/download/synrag-1.16.0-py3-none-any.whl` |
+| **Python** | `pip install synrag` ([PyPI](https://pypi.org/project/synrag/)) |
+| **MCP server** | `uvx synrag-mcp` ([PyPI](https://pypi.org/project/synrag-mcp/), [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=synrag): `io.github.Synlabs-ai/synrag`) |
 
 Linux x86-64 with glibc 2.30+ (Ubuntu 20.04+, Debian 11+, RHEL 9). Windows: WSL2. macOS / ARM builds are coming.
 
@@ -111,18 +113,18 @@ Collections, API keys and roles: `synrag serve --data ./data --api-keys keys.jso
 {
   "mcpServers": {
     "synrag": {
-      "command": "synrag-mcp",
-      "args": ["--index", "/home/me/notes.syn", "--build-from", "/home/me/notes",
-               "--student", "/home/me/.synrag/models/synapse.synm"]
+      "command": "uvx",
+      "args": ["synrag-mcp", "--index", "/home/me/notes.syn", "--build-from", "/home/me/notes"]
     }
   }
 }
 ```
 
 Tools: `search_documents`, `get_context`, `list_collections`; with `--allow-writes` also `add_document`, `add_file`, `delete_documents`.
-Claude Code: `claude mcp add synrag -- synrag-mcp --index ~/notes.syn --build-from ~/notes`.
+Claude Code: `claude mcp add synrag -- uvx synrag-mcp --index ~/notes.syn --build-from ~/notes`. The server finds the
+installed engine and the Synapse model by itself.
 
-**Python** — [python/](python):
+**Python** — `pip install synrag` · [python/](python):
 
 ```python
 import os

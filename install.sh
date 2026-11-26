@@ -56,7 +56,8 @@ cat <<EOF
    index a folder:   synrag index ./docs -o docs.syn --student $MODELS/synapse.synm
    search:           synrag search docs.syn "your question" --student $MODELS/synapse.synm
    serve over HTTP:  synrag serve docs.syn --student $MODELS/synapse.synm --rerank $MODELS/rerank.synr
-   Python + MCP:     pip install $BASE/synrag-$VERSION-py3-none-any.whl
+   Python SDK:       pip install synrag
+   MCP server:       uvx synrag-mcp --index ~/notes.syn --build-from ~/notes
 
    docs: https://ai.synlabs.pro/docs/   ·   Community edition: free up to 1M chunks per organization
 EOF
