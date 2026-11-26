@@ -25,12 +25,12 @@ jobs:
         run: |
           export PATH="$HOME/.local/bin:$PATH"
           M="$HOME/.synrag/models"
-          mkdir -p docs
-          printf '# Refunds\n\nCustomers can return any item within 30 days for a full refund.\n' > docs/refunds.md
-          printf '# Shipping\n\nOrders ship within two business days.\n' > docs/shipping.md
-          printf '# Security\n\nPasswords must be rotated every ninety days.\n' > docs/security.md
+          mkdir -p smoke-docs
+          printf '# Refunds\n\nCustomers can return any item within 30 days for a full refund.\n' > smoke-docs/refunds.md
+          printf '# Shipping\n\nOrders ship within two business days.\n' > smoke-docs/shipping.md
+          printf '# Security\n\nPasswords must be rotated every ninety days.\n' > smoke-docs/security.md
           synrag license
-          synrag index docs -o kb.syn --student "$M/synapse.synm"
+          synrag index smoke-docs -o kb.syn --student "$M/synapse.synm"
           # no word in common with the answer: found by the Synapse model, not by keywords
           synrag search kb.syn "can I get my money back" -k 1 --student "$M/synapse.synm" | tee search.txt
           grep -q refunds.md search.txt
@@ -46,12 +46,12 @@ jobs:
           import json, os, subprocess
           from synrag import Server
           model = os.path.expanduser("~/.synrag/models/synapse.synm")
-          with Server("sdk.syn", build_from=["docs"], student=model) as rag:
+          with Server("sdk.syn", build_from=["smoke-docs"], student=model) as rag:
               hits = rag.search("refund window", k=1)
               assert hits and hits[0].source.endswith("refunds.md"), hits
               ctx = rag.context("how long do I have to return an item", budget=200)
               assert "30 days" in ctx.text, ctx.text
-          p = subprocess.Popen(["synrag-mcp", "--index", "mcp.syn", "--build-from", "docs", "--student", model],
+          p = subprocess.Popen(["synrag-mcp", "--index", "mcp.syn", "--build-from", "smoke-docs", "--student", model],
                                stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
           p.stdin.write(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}) + "\n"); p.stdin.flush()
           tools = [t["name"] for t in json.loads(p.stdout.readline())["result"]["tools"]]
