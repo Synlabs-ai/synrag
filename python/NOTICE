@@ -1,9 +1,9 @@
 synrag SDK, connectors, MCP server, examples and scripts
-Copyright 2026 SYNLABS LLC
+Copyright 2026 SYNLABS MCHJ
 
-This product includes software developed by SYNLABS LLC (https://ai.synlabs.pro),
+This product includes software developed by SYNLABS MCHJ (https://ai.synlabs.pro),
 licensed under the Apache License, Version 2.0 (see LICENSE-APACHE-2.0.txt).
 
 The synrag engine binary and the Synapse / reranker models are NOT covered by the
 Apache License; they are licensed under the synrag Community License (see LICENSE.md)
-or a paid license from SYNLABS LLC.
+or a paid license from SYNLABS MCHJ.

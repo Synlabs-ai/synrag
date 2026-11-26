@@ -174,4 +174,4 @@ Issues and feature requests are welcome here.
   organization; paid editions per [pricing](https://ai.synlabs.pro/pricing/) and [Terms](https://ai.synlabs.pro/terms/). Not open source.
 - **Code in this repository** (Python SDK, connectors, MCP server, examples, scripts, Docker files): [Apache 2.0](LICENSE-APACHE-2.0.txt).
 
-© 2026 SYNLABS LLC · [info@synlabs.pro](mailto:info@synlabs.pro)
+© 2026 SYNLABS MCHJ (SYNLABS LLC) · [info@synlabs.pro](mailto:info@synlabs.pro)
