@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.syn
+*.syn.wal
+*.license
+.env
+benchmarks/tantivy_m2v/target/

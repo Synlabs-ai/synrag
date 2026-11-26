@@ -1,0 +1,18 @@
+# Competitor stand for the benchmark (NOT part of synrag, which stays dependency-free):
+# Tantivy BM25 + Model2Vec-RS static embeddings, hybrid min-max fusion.
+[package]
+name = "tantivy_m2v"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tantivy = "0.27"
+model2vec-rs = "0.5"
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[workspace]

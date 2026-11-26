@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "synrag": {
+      "command": "synrag-mcp",
+      "args": ["--index", "/home/me/notes.syn", "--build-from", "/home/me/notes",
+               "--student", "/home/me/.synrag/models/synapse.synm"]
+    }
+  }
+}

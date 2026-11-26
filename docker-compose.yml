@@ -1,0 +1,15 @@
+# Local synrag server with collections: docker compose up -d
+# Then: curl -X POST localhost:7878/collections/kb ; curl -X POST localhost:7878/c/kb/add -d '{"docs":[{"source":"a","text":"hello"}]}'
+# The port is published on 127.0.0.1 only, so the server runs without authentication. To expose it, remove
+# --insecure-no-auth, create API keys (synrag keygen) and mount them with --api-keys.
+services:
+  synrag:
+    build: { context: ., dockerfile: docker/Dockerfile }
+    image: synrag:1.15.0
+    command: ["serve", "--data", "/data", "--host", "0.0.0.0", "--port", "7878",
+              "--student", "/models/synapse.synm", "--rerank", "/models/rerank.synr", "--insecure-no-auth"]
+    ports: ["127.0.0.1:7878:7878"]
+    volumes: ["synrag-data:/data"]
+    restart: unless-stopped
+volumes:
+  synrag-data:
