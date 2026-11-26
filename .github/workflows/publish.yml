@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
+  # two jobs, one PyPI trusted publisher each (environment "pypi" for synrag, "pypi-mcp" for synrag-mcp)
   pypi:
     runs-on: ubuntu-24.04
     environment: pypi
@@ -19,19 +20,40 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build
+      - name: Build synrag
         run: |
           python -m pip install --quiet --upgrade build
           python -m build --outdir dist python
+          ls -l dist
+      - name: Publish synrag to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true
+
+  pypi-mcp:
+    needs: pypi
+    runs-on: ubuntu-24.04
+    environment: pypi-mcp
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build synrag-mcp
+        run: |
+          python -m pip install --quiet --upgrade build
           python -m build --outdir dist python/mcp-package
           ls -l dist
-      - name: Publish to PyPI
+      - name: Publish synrag-mcp to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           skip-existing: true
 
   mcp-registry:
-    needs: pypi
+    needs: pypi-mcp
     runs-on: ubuntu-24.04
     permissions:
       id-token: write   # MCP Registry login with GitHub OIDC (namespace io.github.Synlabs-ai)
