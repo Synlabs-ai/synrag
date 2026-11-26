@@ -1,6 +1,6 @@
 # synrag over MCP
 
-Install the Python package (`pip install https://ai.synlabs.pro/download/synrag-1.15.0-py3-none-any.whl`), then:
+Install the Python package (`pip install https://ai.synlabs.pro/download/synrag-1.16.0-py3-none-any.whl`), then:
 
 - **Claude Desktop** — merge [claude_desktop_config.json](claude_desktop_config.json) into your config: the MCP server indexes
   `~/notes` on first start (`--build-from`) and serves it. Replace the paths with yours.

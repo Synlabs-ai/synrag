@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "synrag"
-version = "1.15.0"
+version = "1.16.0"
 description = "Python client for the synrag retrieval engine: search, agent-ready context with citations, live updates"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = []
-license = { text = "synrag Community License (see LICENSE.md)" }
+license = { text = "Apache-2.0" }
 
 [project.scripts]
 synrag-mcp = "synrag.mcp:main"

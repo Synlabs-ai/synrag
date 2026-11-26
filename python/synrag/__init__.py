@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Optional, Sequence
 
 __all__ = ["Client", "Server", "Hit", "Source", "Context", "SynragError"]
-__version__ = "1.15.0"
+__version__ = "1.16.0"
 
 
 class SynragError(RuntimeError):

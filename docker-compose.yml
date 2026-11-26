@@ -5,7 +5,7 @@
 services:
   synrag:
     build: { context: ., dockerfile: docker/Dockerfile }
-    image: synrag:1.15.0
+    image: synrag:1.16.0
     command: ["serve", "--data", "/data", "--host", "0.0.0.0", "--port", "7878",
               "--student", "/models/synapse.synm", "--rerank", "/models/rerank.synr", "--insecure-no-auth"]
     ports: ["127.0.0.1:7878:7878"]

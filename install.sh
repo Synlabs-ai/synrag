@@ -5,10 +5,10 @@
 # verifying SHA-256 checksums. No root needed. Options (environment):
 #   SYNRAG_PREFIX=/opt/synrag   install location of the binary (bin/ is appended)
 #   SYNRAG_NO_MODELS=1          binary only (BM25 search; no Synapse / reranker)
-#   SYNRAG_VERSION=1.15.0       version to install
+#   SYNRAG_VERSION=1.16.0       version to install
 set -eu
 
-VERSION="${SYNRAG_VERSION:-1.15.0}"
+VERSION="${SYNRAG_VERSION:-1.16.0}"
 BASE="https://ai.synlabs.pro/download"
 PREFIX="${SYNRAG_PREFIX:-$HOME/.local}"
 MODELS="${SYNRAG_MODELS:-$HOME/.synrag/models}"
@@ -58,5 +58,5 @@ cat <<EOF
    serve over HTTP:  synrag serve docs.syn --student $MODELS/synapse.synm --rerank $MODELS/rerank.synr
    Python + MCP:     pip install $BASE/synrag-$VERSION-py3-none-any.whl
 
-   docs: https://ai.synlabs.pro/docs/   ·   Community edition: one server, up to 1M chunks
+   docs: https://ai.synlabs.pro/docs/   ·   Community edition: free up to 1M chunks per organization
 EOF

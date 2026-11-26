@@ -9,7 +9,7 @@ monitoring, backup, scaling, connectors, and the security model with its limits.
 |---|---|---|
 | Search: BM25, Synapse, reranker; parsers; context with citations | yes | yes |
 | Collections, API keys, roles, metrics, live updates, journal | yes | yes |
-| Size | one server, up to 1 000 000 chunks (all collections together) | per license (usually unlimited) |
+| Size | up to 1 000 000 chunks per organization (the binary counts per server) | per license: Production 50M per installation, Enterprise unlimited |
 | SSO tokens (`sso`), document ACLs (`acl`), audit log (`audit`), encryption at rest and rollback detection (`encryption`), cluster coordinator (`cluster`) | — | per license |
 
 `--license-file acme.license` (or `SYNRAG_LICENSE_FILE`); `synrag license` shows what is active, `GET /license`
@@ -19,9 +19,12 @@ license is refused with a message naming the feature — security settings are n
 Above the chunk limit, writes get `402 Payment Required` while searches, replacements and deletions keep working.
 
 **Expiry never locks data away.** For 30 days after the expiry date everything keeps working (with a warning in the
-log). After that the server still starts and serves searches with every feature it was using — access lists stay
-enforced, encrypted data stays readable, SSO and audit stay on — but refuses new documents until a renewed license
-file is installed. Deleting documents is always allowed. Keep the old license file until the new one is in place.
+log). For the next 90 days the server serves searches with every feature it was using — access lists stay enforced,
+encrypted data stays readable, SSO and audit stay on — but refuses new documents. After that `serve` refuses to start
+until a renewed license file is installed. `synrag export <collection.syn> -o docs.jsonl` writes every document with its
+text and access list (the format `POST /add` takes) at any time, with or without a license (pass the encryption key as for
+any command). Deleting documents is always allowed. Without a license, a server also refuses collections that contain
+documents with access lists. Who may do what: [LICENSE.md](../LICENSE.md).
 
 ## 1. Deploy
 

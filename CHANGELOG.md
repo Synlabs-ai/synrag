@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.16.0 — 26 November 2026
+
+- `synrag export <index.syn> [-o docs.jsonl]`: every document with its text and access list, in the `POST /add` format —
+  works at any time, with or without a license.
+- Licensing: Community limit counted per organization; Production licenses state the number of installations; after a paid
+  term ends — 30 days fully working, 90 days read-only, then serving stops until renewal (export keeps working).
+- A server without a license refuses collections that contain documents with access lists.
+- Python SDK, connectors, MCP server, examples and scripts are now Apache-2.0; the engine and models stay under the
+  synrag Community License.
+
 ## 1.15.0 — 26 November 2026
 
 First public release.

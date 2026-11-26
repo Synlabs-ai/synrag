@@ -76,9 +76,9 @@ synrag settings were chosen on train/dev only. Full tables, methods and scripts:
 | | |
 |---|---|
 | **One line** | `curl -fsSL https://ai.synlabs.pro/install.sh` <code>&#124;</code> `sh` — binary to `~/.local/bin`, models to `~/.synrag/models`, SHA-256 verified ([script](install.sh)) |
-| **Manual** | [Releases](https://github.com/Synlabs-ai/synrag/releases/latest): `synrag-1.15.0-linux-x86_64`, `synapse-v2.synm`, `rerank-v1.synr`, Python wheel, `SHA256SUMS` |
+| **Manual** | [Releases](https://github.com/Synlabs-ai/synrag/releases/latest): `synrag-1.16.0-linux-x86_64`, `synapse-v2.synm`, `rerank-v1.synr`, Python wheel, `SHA256SUMS` |
 | **Docker** | `docker compose up` with [docker-compose.yml](docker-compose.yml) — image built from the release binary ([Dockerfile](docker/Dockerfile)) |
-| **Python + MCP** | `pip install https://ai.synlabs.pro/download/synrag-1.15.0-py3-none-any.whl` |
+| **Python + MCP** | `pip install https://ai.synlabs.pro/download/synrag-1.16.0-py3-none-any.whl` |
 
 Linux x86-64 with glibc 2.30+ (Ubuntu 20.04+, Debian 11+, RHEL 9). Windows: WSL2. macOS / ARM builds are coming.
 
@@ -141,15 +141,17 @@ Connectors with incremental sync: S3, Confluence, SharePoint / OneDrive, Google 
 
 | | Community | Production | Enterprise | OEM |
 |---|---|---|---|---|
-| Price | **free** | $99 / month | from $999 / month | on request |
-| Chunks per server | 1M | 50M | unlimited | unlimited |
+| Price | **free** | [see pricing](https://ai.synlabs.pro/pricing/) | [see pricing](https://ai.synlabs.pro/pricing/) | on request |
+| Chunks | 1M per organization | 50M per installation | unlimited | by agreement |
+| Covers | your organization | one installation per subscription unit | your organization | your distributed product |
 | Search, Synapse, reranker, parsers, MCP, SDK, API keys | ✓ | ✓ | ✓ | ✓ |
 | SSO, document ACLs, audit, encryption at rest, cluster | | | ✓ | ✓ |
-| Redistribution in your product | | | | ✓ |
+| Redistribution in software you ship | | | | ✓ |
 
-Commercial use of the Community edition is allowed. Licenses are signed files verified **offline** — no activation server,
-no telemetry — and an expired license never locks you out of your data. Free 14-day Enterprise trial and plans:
-**[ai.synlabs.pro/pricing](https://ai.synlabs.pro/pricing/)**.
+Commercial use and SaaS backends are allowed in the free Community edition. Licenses are signed files verified **offline** —
+no activation server, no telemetry. After a paid term ends: 30 days fully working, then 90 days read-only, then serving stops
+until renewal; `synrag export` gets every document out at any time. Who may do what: **[LICENSE.md](LICENSE.md)**.
+Plans and a free 14-day Enterprise trial: **[ai.synlabs.pro/pricing](https://ai.synlabs.pro/pricing/)**.
 
 ## Documentation
 
@@ -162,11 +164,14 @@ no telemetry — and an expired license never locks you out of your data. Free 1
 ## What is in this repository
 
 The engine ships as a binary in [Releases](https://github.com/Synlabs-ai/synrag/releases); its source is not published.
-This repository holds everything around it: the [Python SDK, connectors and MCP server](python), [examples](examples),
-the [Dockerfile](docker/Dockerfile), the [installer](install.sh), [benchmark scripts](benchmarks) and [documentation](docs).
+This repository holds everything around it, under Apache 2.0: the [Python SDK, connectors and MCP server](python),
+[examples](examples), the [Dockerfile](docker/Dockerfile), the [installer](install.sh) and [benchmark scripts](benchmarks); plus the [documentation](docs).
 Issues and feature requests are welcome here.
 
 ## License
 
-Free to use under the [synrag Community License](LICENSE.md) (not an open-source license). Paid licenses:
-[Terms](https://ai.synlabs.pro/terms/). © 2026 SYNLABS LLC · [info@synlabs.pro](mailto:info@synlabs.pro)
+- **Engine binary and models:** [synrag Community License](LICENSE.md) — free, including commercial use, up to 1M chunks per
+  organization; paid editions per [pricing](https://ai.synlabs.pro/pricing/) and [Terms](https://ai.synlabs.pro/terms/). Not open source.
+- **Code in this repository** (Python SDK, connectors, MCP server, examples, scripts, Docker files): [Apache 2.0](LICENSE-APACHE-2.0.txt).
+
+© 2026 SYNLABS LLC · [info@synlabs.pro](mailto:info@synlabs.pro)

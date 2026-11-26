@@ -1,7 +1,7 @@
 # synrag image from the published release (verified with SHA256SUMS); distroless runtime: glibc only, no shell.
-#   docker build -t synrag:1.15.0 -f docker/Dockerfile .
+#   docker build -t synrag:1.16.0 -f docker/Dockerfile .
 FROM debian:12-slim AS fetch
-ARG VERSION=1.15.0
+ARG VERSION=1.16.0
 ARG BASE=https://ai.synlabs.pro/download
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /out
