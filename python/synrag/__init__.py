@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Optional, Sequence
 
 __all__ = ["Client", "Server", "Hit", "Source", "Context", "SynragError"]
-__version__ = "1.16.0"
+__version__ = "1.16.1"
 
 
 class SynragError(RuntimeError):
@@ -193,6 +193,26 @@ class Client:
         return f"{ctx.text}\n\nSources:\n{refs}"
 
 
+def _installed(kind: str, name: str) -> Optional[str]:
+    """A file put in place by the installer (curl -fsSL https://ai.synlabs.pro/install.sh | sh): the binary in
+    $SYNRAG_PREFIX/bin or ~/.local/bin, the models in ~/.synrag/models — found even when that is not on PATH
+    (MCP clients often start servers with a minimal environment)."""
+    if kind == "bin":
+        dirs = [os.path.join(os.environ.get("SYNRAG_PREFIX", ""), "bin"), os.path.expanduser("~/.local/bin")]
+    else:
+        dirs = [os.environ.get("SYNRAG_MODELS", ""), os.path.expanduser("~/.synrag/models")]
+    for d in dirs:
+        p = os.path.join(d, name) if d else ""
+        if p and os.path.exists(p):
+            return p
+    return None
+
+
+def default_student() -> Optional[str]:
+    """The Synapse model installed by the installer, if any."""
+    return _installed("models", "synapse.synm")
+
+
 def _free_port() -> int:
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
@@ -210,7 +230,7 @@ class Server(Client):
     def __init__(self, index: str, build_from: Optional[Sequence[str]] = None, *, binary: Optional[str] = None,
                  student: Optional[str] = None, rerank: Optional[str] = None, port: Optional[int] = None,
                  extra_args: Sequence[str] = (), startup_timeout: float = 120.0):
-        self.binary = binary or os.environ.get("SYNRAG_BIN") or shutil.which("synrag") or "synrag"
+        self.binary = binary or os.environ.get("SYNRAG_BIN") or shutil.which("synrag") or _installed("bin", "synrag") or "synrag"
         self.index = index
         if not os.path.exists(index):
             src = list(build_from or [])

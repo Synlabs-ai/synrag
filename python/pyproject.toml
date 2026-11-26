@@ -4,12 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "synrag"
-version = "1.16.0"
+version = "1.16.1"
 description = "Python client for the synrag retrieval engine: search, agent-ready context with citations, live updates"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = []
 license = { text = "Apache-2.0" }
+
+[project.urls]
+Homepage = "https://ai.synlabs.pro"
+Documentation = "https://ai.synlabs.pro/docs/"
+Source = "https://github.com/Synlabs-ai/synrag"
+Issues = "https://github.com/Synlabs-ai/synrag/issues"
 
 [project.scripts]
 synrag-mcp = "synrag.mcp:main"

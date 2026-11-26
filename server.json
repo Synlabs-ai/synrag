@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Synlabs-ai/synrag",
+  "title": "synrag",
+  "description": "Search your documents with cited context: hybrid BM25 + embeddings on a plain CPU, no GPU or API.",
+  "version": "1.16.1",
+  "websiteUrl": "https://ai.synlabs.pro",
+  "repository": {
+    "url": "https://github.com/Synlabs-ai/synrag",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "synrag-mcp",
+      "version": "1.16.1",
+      "runtimeHint": "uvx",
+      "transport": { "type": "stdio" },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--index",
+          "description": "Index file to serve; created on first start from --build-from (requires the synrag engine: curl -fsSL https://ai.synlabs.pro/install.sh | sh)",
+          "format": "filepath",
+          "isRequired": true,
+          "default": "~/synrag/notes.syn"
+        },
+        {
+          "type": "named",
+          "name": "--build-from",
+          "description": "Folder with your documents (PDF, Office, HTML, Markdown, CSV, JSON, ZIP) to index on first start",
+          "format": "filepath",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

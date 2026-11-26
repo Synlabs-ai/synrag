@@ -23,7 +23,7 @@ import sys
 import traceback
 from typing import Any, Callable, Dict, List, Optional
 
-from . import Client, Server, SynragError, __version__
+from . import Client, Server, SynragError, __version__, default_student
 
 PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"]
 
@@ -198,11 +198,14 @@ def main(argv: Optional[List[str]] = None) -> None:
     ap.add_argument("--index", help="index file to serve locally (built from --build-from if missing)")
     ap.add_argument("--build-from", nargs="*", help="folders / files to index when the index does not exist")
     ap.add_argument("--binary", help="path to the synrag executable (default: on PATH)")
-    ap.add_argument("--student", help="Synapse model (.synm) for semantic search")
+    ap.add_argument("--student", help="Synapse model (.synm) for semantic search (default: ~/.synrag/models/synapse.synm "
+                                      "if installed; 'none' for BM25 only)")
     ap.add_argument("--allow-writes", action="store_true", help="enable add_document, add_file, delete_documents")
     a = ap.parse_args(argv)
     if a.index:
-        srv = Server(a.index, build_from=a.build_from, binary=a.binary, student=a.student)
+        student = None if a.student == "none" else (os.path.expanduser(a.student) if a.student else default_student())
+        srv = Server(os.path.expanduser(a.index), build_from=[os.path.expanduser(p) for p in (a.build_from or [])] or None,
+                     binary=a.binary, student=student)
         client: Client = srv
     else:
         client = Client(a.url or "http://127.0.0.1:7878", api_key=a.api_key, collection=a.collection)

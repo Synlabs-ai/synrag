@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synrag-mcp"
+version = "1.16.1"
+description = "MCP server for synrag: hybrid search and compact, cited context over your documents for Claude, Cursor and any MCP client, on a plain CPU"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["synrag==1.16.1"]
+license = { text = "Apache-2.0" }
+keywords = ["mcp", "rag", "search", "embeddings", "ai-agents", "claude", "cursor"]
+
+[project.urls]
+Homepage = "https://ai.synlabs.pro"
+Documentation = "https://ai.synlabs.pro/docs/#mcp"
+Source = "https://github.com/Synlabs-ai/synrag"
+
+[project.scripts]
+synrag-mcp = "synrag.mcp:main"
+
+[tool.setuptools]
+packages = []
