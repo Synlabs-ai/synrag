@@ -13,7 +13,7 @@ right to the engine or the models, which are governed only by the Community Lice
 
 # synrag Community License
 
-Version 1.1 · 26 November 2026 · Copyright © 2026 SYNLABS MCHJ (SYNLABS MCHJ). All rights reserved.
+Version 1.1 · 26 November 2026 · Copyright © 2026 SYNLABS MCHJ (SYNLABS LLC). All rights reserved.
 
 ## Summary — who may do what
 
