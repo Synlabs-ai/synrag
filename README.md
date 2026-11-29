@@ -12,9 +12,10 @@ Hybrid retrieval · multilingual embeddings · document parsing · compact, cite
 ![GPU](https://img.shields.io/badge/GPU-not%20needed-30363d?style=flat-square)
 [![PyPI](https://img.shields.io/pypi/v/synrag?style=flat-square&label=pypi&color=30363d)](https://pypi.org/project/synrag/)
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.Synlabs--ai%2Fsynrag-30363d?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=synrag)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20models-Synlabs--ai%2Fsynrag-30363d?style=flat-square)](https://huggingface.co/Synlabs-ai/synrag)
 ![Telemetry](https://img.shields.io/badge/telemetry-none-30363d?style=flat-square)
 
-[Website](https://ai.synlabs.pro) · [Docs](https://ai.synlabs.pro/docs/) · [Benchmarks](BENCHMARKS.md) · [Pricing](https://ai.synlabs.pro/pricing/) · [Download](https://github.com/Synlabs-ai/synrag/releases/latest)
+[Website](https://ai.synlabs.pro) · [Docs](https://ai.synlabs.pro/docs/) · [Benchmarks](BENCHMARKS.md) · [Pricing](https://ai.synlabs.pro/pricing/) · [Download](https://github.com/Synlabs-ai/synrag/releases/latest) · [Models on Hugging Face](https://huggingface.co/Synlabs-ai/synrag)
 
 </div>
 
@@ -79,6 +80,7 @@ synrag settings were chosen on train/dev only. Full tables, methods and scripts:
 |---|---|
 | **One line** | `curl -fsSL https://ai.synlabs.pro/install.sh` <code>&#124;</code> `sh` — the 3 MB binary to `~/.local/bin`, the models (~86 MB: Synapse; reranker 0.3 MB) to `~/.synrag/models`, SHA-256 verified ([script](install.sh)); `SYNRAG_NO_MODELS=1` for the binary only (BM25) |
 | **Manual** | [Releases](https://github.com/Synlabs-ai/synrag/releases/latest): `synrag-1.16.0-linux-x86_64`, `synapse-v2.synm`, `rerank-v1.synr`, Python wheel, `SHA256SUMS` |
+| **Models only** | [Hugging Face: Synlabs-ai/synrag](https://huggingface.co/Synlabs-ai/synrag) — `hf download Synlabs-ai/synrag synapse-v2.synm rerank-v1.synr` (same files and checksums as the release) |
 | **Docker** | `docker compose up` with [docker-compose.yml](docker-compose.yml) — image built from the release binary ([Dockerfile](docker/Dockerfile)) |
 | **Python** | `pip install synrag` ([PyPI](https://pypi.org/project/synrag/)) |
 | **MCP server** | `uvx synrag-mcp` ([PyPI](https://pypi.org/project/synrag-mcp/), [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=synrag): `io.github.Synlabs-ai/synrag`) |
