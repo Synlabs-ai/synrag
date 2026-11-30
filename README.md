@@ -164,7 +164,6 @@ Plans and a free 14-day Enterprise trial: **[ai.synlabs.pro/pricing](https://ai.
 - [Production guide](docs/production.md) — Docker, Kubernetes, SSO, ACLs, audit, encryption, backups, cluster
 - [Security review](docs/security-review.md) — method, findings and fixes, residual risks
 - [Benchmarks](BENCHMARKS.md) — every table and how to reproduce it
-- Full technical report (Russian, PDF): [ai.synlabs.pro/report](https://ai.synlabs.pro/report/synrag-benchmark-report-ru.pdf)
 
 ## What is in this repository
 

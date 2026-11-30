@@ -162,5 +162,4 @@ FiQA-sized documents (~760 bytes). Machine speeds assumed equal to the test mach
 
 ## Reproduce
 
-See [benchmarks/README.md](benchmarks/README.md). Full technical report with every table, method and changelog (Russian, PDF):
-[ai.synlabs.pro/report](https://ai.synlabs.pro/report/synrag-benchmark-report-ru.pdf).
+See [benchmarks/README.md](benchmarks/README.md).
